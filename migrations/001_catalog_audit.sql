@@ -1,0 +1,2 @@
+CREATE TABLE supplier_xml_catalogs (catalog_id VARCHAR(100) PRIMARY KEY, supplier_id VARCHAR(100) NOT NULL, state VARCHAR(32) NOT NULL, product_count INT NOT NULL);
+CREATE TABLE supplier_xml_catalog_audits (id UUID PRIMARY KEY, catalog_id VARCHAR(100) NOT NULL REFERENCES supplier_xml_catalogs(catalog_id), action VARCHAR(80) NOT NULL, actor_role VARCHAR(80) NOT NULL, occurred_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP);
